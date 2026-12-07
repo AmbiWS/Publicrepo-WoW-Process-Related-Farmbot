@@ -1,58 +1,89 @@
-# Process-Based Farming Bot — Private WoW Server
+# Process-Based WoW Farmbot
 
-> ⚠️ **Educational / research project. Not intended for use.**
-> This repository documents a personal reverse-engineering and Windows-internals
-> project. Automation software of this kind violates the terms of service of
-> essentially every online game, can get accounts permanently banned, and should
-> not be run against any live service. The core logic is **not** published — what
-> remains is a high-level write-up of the engineering involved.
+![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![Tkinter](https://img.shields.io/badge/Tkinter-3776AB?style=flat-square&logo=python&logoColor=white)
+![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white)
+![Public partial version](https://img.shields.io/badge/Source-Public_partial_version-orange?style=flat-square)
 
-## Overview
+> [!IMPORTANT]
+> **This is a public partial version of the project.**
+> All **C and assembler code, native loaders, shellcode, injection, anti-cheat evasion, process-memory access, client offsets and native communication** are intentionally **not included**. Python wrappers and live bot controllers that depend on those components are also excluded.
+> The repository does **not** run as a farming bot and is published only to present the project. Only selected high-level Python components are included. The full implementation is kept private.
 
-A farming bot for a private World of Warcraft server (name withheld), built around
-a **process / memory-based** approach rather than screen- or pixel-reading. Instead
-of watching rendered pixels, the bot works directly with the game client's process
-memory.
+### About
 
-Why the process-based approach:
+A personal reverse-engineering and Windows-internals project: a farming bot for
+a private World of Warcraft server, built around a **process / memory-based**
+approach rather than screen- or pixel-reading. The server name is withheld.
 
-- several clients can be driven in parallel;
-- windows can be minimized / run in the background;
-- it's faster and far more precise than pixel-based automation.
+The original implementation worked directly with the game client's process memory.
+This allowed several clients to run in parallel, with windows minimized or in the
+background, and provided more precise state information than pixel-based automation.
+The public excerpts do not access a game process.
 
-That precision comes at a cost — it's much harder to hide, which is where most of
-the project actually lived.
+### Where the real work was
 
-## Where the real work was
+The farming logic — the "what to do" layer — took under an hour: a fairly plain
+state machine. Most of a week went into researching interaction with the server's
+anti-cheat. That was the hardest part of the project.
 
-The farming logic — the "what to do" layer — took under an hour. It's a fairly
-plain state machine.
+At a high level, the private research touched shellcode, thread hijacking, manual
+mapping and a custom loader. **Implementation details and code for these techniques
+are intentionally omitted.**
 
-The hard and interesting part, and where **most of a week** went, was staying
-invisible to the server's anti-cheat. That's a cat-and-mouse discipline of its own,
-and the toughest engineering in the project by a wide margin. Even now this build
-should be treated as **DETECTABLE** — reaching a genuinely *undetectable* state with
-process-based software is extremely difficult and is really a craft in itself. That
-was never the goal here; the goal was to understand how the pieces fit together.
+The project provided hands-on experience with Windows process memory, threads,
+module loading, reverse engineering and debugging in an adversarial environment.
 
-## Techniques explored
-
-At a high level, the injection / evasion research touched:
-
-- Shellcode
-- Thread Hijacking
-- Manual Mapping
-- A custom loader
-
-*Implementation details are intentionally omitted.*
-
-## What I took from it
-
-- Hands-on Windows internals — process memory, threads, module loading
-- Practical reverse engineering and debugging in an adversarial environment
-- Patience with a moving target: the defender side never stands still
+Tools in the original project: Python, Tkinter, C, x86/x64 assembler and Windows API.
+**Only the selected Python layer is published here.**
 
 ---
 
-*Repository published with core code stripped. Shared as a portfolio artifact, not
-as a working tool.*
+### Public partial version
+
+**Included:**
+
+| Part | Files |
+|---|---|
+| Settings validation and JSON persistence | `ambivalence_control/config/settings.py` |
+| Example settings without personal values | `farm_settings.example.json` |
+| Standalone Tkinter rotation editor | `ambivalence_control/ui/rotation.py` |
+| Tkinter palette and widget styling | `ambivalence_control/ui/theme.py` |
+| High-level attacker selection and resource-recovery decisions | `ambivalence_control/farming/policy.py` |
+| Progress monitoring over caller-supplied snapshots | `ambivalence_control/farming/activity.py` |
+| Control-flow exception types | `ambivalence_control/farming/errors.py` |
+| Package metadata and local settings paths | `pyproject.toml`, `ambivalence_control/paths.py`, package `__init__.py` files |
+
+**Not included:**
+
+| Part | Excluded files or directories |
+|---|---|
+| All C, C++, headers, assembler, native resources and native build scripts | Entire `ambivalence_control/loader/` directory, including `native/` |
+| Anti-cheat evasion, shellcode, thread and handle hijacking, manual mapping and stack spoofing | All related implementations inside the excluded loader tree |
+| Process-memory readers, client offsets, profiles, spell readers, native bridges and transports | Entire `ambivalence_control/client/` directory |
+| Windows process access, input diagnostics and hotkeys | Entire `ambivalence_control/platform/` directory |
+| Live farming, combat, movement and maintenance orchestration | `ambivalence_control/farming/controller.py`, `ambivalence_control/farming/maintenance.py` |
+| Live control panel and overlay connected to the private backend | `ambivalence_control/ui/panel.py`, `ambivalence_control/ui/overlay.py` |
+| Application entry points and elevated launchers | `ambivalence_control/__main__.py`, `RUN_GUI.pyw`, all `START*.cmd` and `START*.vbs` files |
+| Process and memory diagnostic scripts | `check_pe.py`, `check_spellbook_offset.py`, `debug_spells.py` |
+| Test suites and fixtures | Entire `tests/` directory and all native test files |
+| Imported conversations and internal research plans | `.cloud-attachments/`, `.junie/` |
+| Private configuration, logs, build outputs and binaries | Not published |
+| Original Git history | Not imported; the public repository has its own history |
+
+The retained Python components are separated from the private backend:
+
+- `policy.py` defines its recovery threshold locally instead of importing the private spell reader.
+- `paths.py` contains only project and settings paths, with no native binary location.
+- The rotation editor accepts a spell catalog supplied by the caller; it does not inspect the game.
+- The decision and progress-monitoring functions work with supplied data, without reading or controlling a process.
+
+This repository is a collection of portfolio excerpts, not a runnable bot. No game
+connection, launchers or native build pipeline are provided.
+
+---
+
+> [!NOTE]
+> The original process-based implementation should be treated as **DETECTABLE**. This public release makes no claim of anti-cheat invisibility.
+> The project is shared for **education, research and portfolio presentation**. Automation of this kind can violate game rules and lead to account bans; it should not be used against a live service.
+> **Low-level implementation and anti-cheat bypass code are not published.**

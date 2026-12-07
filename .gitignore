@@ -1,4 +1,21 @@
-# Documentation-only public repository. Review this allowlist before adding files.
+# Only reviewed portfolio files are allowlisted.
 *
-!.gitignore
-!README.md
+!/ambivalence_control/
+!/ambivalence_control/config/
+!/ambivalence_control/farming/
+!/ambivalence_control/ui/
+!/.gitignore
+!/README.md
+!/ambivalence_control/__init__.py
+!/ambivalence_control/config/__init__.py
+!/ambivalence_control/config/settings.py
+!/ambivalence_control/farming/__init__.py
+!/ambivalence_control/farming/activity.py
+!/ambivalence_control/farming/errors.py
+!/ambivalence_control/farming/policy.py
+!/ambivalence_control/paths.py
+!/ambivalence_control/ui/__init__.py
+!/ambivalence_control/ui/rotation.py
+!/ambivalence_control/ui/theme.py
+!/farm_settings.example.json
+!/pyproject.toml

@@ -1,0 +1,12 @@
+{
+  "radius": 150,
+  "regen_hp": 80,
+  "regen_mp": 80,
+  "rotation": [
+    "fireball"
+  ],
+  "include_neutral": true,
+  "maintain_buffs": true,
+  "fixed_camera": true,
+  "ignore_above_level": 0
+}
