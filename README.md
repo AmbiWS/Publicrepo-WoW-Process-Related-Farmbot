@@ -3,12 +3,9 @@
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Tkinter](https://img.shields.io/badge/Tkinter-3776AB?style=flat-square&logo=python&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white)
-![Public partial version](https://img.shields.io/badge/Source-Public_partial_version-orange?style=flat-square)
 
 > [!IMPORTANT]
-> **This is a public partial version of the project.**
-> All **C and assembler code, native loaders, shellcode, injection, anti-cheat evasion, process-memory access, client offsets and native communication** are intentionally **not included**. Python wrappers and live bot controllers that depend on those components are also excluded.
-> The repository does **not** run as a farming bot and is published only to present the project. Only selected high-level Python components are included. The full implementation is kept private.
+> **This is a public partial version of the project.** The low-level source files — including **all C and assembler code, native loaders, shellcode, injection, anti-cheat evasion, process-memory access and native communication** — are intentionally **not included**. Python wrappers and live bot controllers tied to those components are also omitted. The repository does **not** run as-is as a farming bot and is published only to present the project. The full source is kept private. If you are interested in the full version, contact me on Telegram: [@ambiexc](https://t.me/ambiexc).
 
 ### About
 
@@ -34,8 +31,24 @@ are intentionally omitted.**
 The project provided hands-on experience with Windows process memory, threads,
 module loading, reverse engineering and debugging in an adversarial environment.
 
+> [!NOTE]
+> The original process-based implementation should be treated as **DETECTABLE**. This public release makes no claim of anti-cheat invisibility.
+> The project is shared for **education, research and portfolio presentation**. Automation of this kind can violate game rules and lead to account bans; it should not be used against a live service.
+> **Low-level implementation and anti-cheat bypass code are not published.**
+
 Tools in the original project: Python, Tkinter, C, x86/x64 assembler and Windows API.
 **Only the selected Python layer is published here.**
+
+
+The retained Python components are separated from the private backend:
+
+- `policy.py` defines its recovery threshold locally instead of importing the private spell reader.
+- `paths.py` contains only project and settings paths, with no native binary location.
+- The rotation editor accepts a spell catalog supplied by the caller; it does not inspect the game.
+- The decision and progress-monitoring functions work with supplied data, without reading or controlling a process.
+
+This repository is a collection of portfolio excerpts, not a runnable bot. No game
+connection, launchers or native build pipeline are provided.
 
 ---
 
@@ -70,20 +83,3 @@ Tools in the original project: Python, Tkinter, C, x86/x64 assembler and Windows
 | Imported conversations and internal research plans | `.cloud-attachments/`, `.junie/` |
 | Private configuration, logs, build outputs and binaries | Not published |
 | Original Git history | Not imported; the public repository has its own history |
-
-The retained Python components are separated from the private backend:
-
-- `policy.py` defines its recovery threshold locally instead of importing the private spell reader.
-- `paths.py` contains only project and settings paths, with no native binary location.
-- The rotation editor accepts a spell catalog supplied by the caller; it does not inspect the game.
-- The decision and progress-monitoring functions work with supplied data, without reading or controlling a process.
-
-This repository is a collection of portfolio excerpts, not a runnable bot. No game
-connection, launchers or native build pipeline are provided.
-
----
-
-> [!NOTE]
-> The original process-based implementation should be treated as **DETECTABLE**. This public release makes no claim of anti-cheat invisibility.
-> The project is shared for **education, research and portfolio presentation**. Automation of this kind can violate game rules and lead to account bans; it should not be used against a live service.
-> **Low-level implementation and anti-cheat bypass code are not published.**
