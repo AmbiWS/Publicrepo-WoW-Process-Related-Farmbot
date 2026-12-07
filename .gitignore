@@ -1,0 +1,4 @@
+# Documentation-only public repository. Review this allowlist before adding files.
+*
+!.gitignore
+!README.md
