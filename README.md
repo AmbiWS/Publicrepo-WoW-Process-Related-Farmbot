@@ -1,8 +1,17 @@
 # Process-Based WoW Farmbot
 
 ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white)
+![C](https://img.shields.io/badge/C-A8B9CC?style=flat-square&logo=c&logoColor=black)
+![C++](https://img.shields.io/badge/C%2B%2B-00599C?style=flat-square&logo=cplusplus&logoColor=white)
+![x86/x64 Assembly](https://img.shields.io/badge/x86%2Fx64_Assembly-654FF0?style=flat-square)
 ![Tkinter](https://img.shields.io/badge/Tkinter-3776AB?style=flat-square&logo=python&logoColor=white)
+![Win32 API](https://img.shields.io/badge/Win32_API-0078D6?style=flat-square)
+![ctypes](https://img.shields.io/badge/ctypes-3776AB?style=flat-square&logo=python&logoColor=white)
+![MSVC](https://img.shields.io/badge/MSVC-5C2D91?style=flat-square)
+![Zig](https://img.shields.io/badge/Zig-F7A41D?style=flat-square&logo=zig&logoColor=white)
 ![Windows](https://img.shields.io/badge/Windows-0078D6?style=flat-square&logo=windows&logoColor=white)
+
+*Technology stack of the full project, including private components. Only selected high-level Python code is published here.*
 
 > [!IMPORTANT]
 > **This is a public partial version of the project.** The low-level source files — including **all C and assembler code, native loaders, shellcode, injection, anti-cheat evasion, process-memory access and native communication** — are intentionally **not included**. Python wrappers and live bot controllers tied to those components are also omitted. The repository does **not** run as-is as a farming bot and is published only to present the project. The full source is kept private. If you are interested in the full version, contact me on Telegram: [@ambiexc](https://t.me/ambiexc).
@@ -36,7 +45,8 @@ module loading, reverse engineering and debugging in an adversarial environment.
 > The project is shared for **education, research and portfolio presentation**. Automation of this kind can violate game rules and lead to account bans; it should not be used against a live service.
 > **Low-level implementation and anti-cheat bypass code are not published.**
 
-Tools in the original project: Python, Tkinter, C, x86/x64 assembler and Windows API.
+Tools in the original project: Python, Tkinter, C, C++, x86/x64 assembler, Win32 API,
+ctypes, MSVC and Zig.
 **Only the selected Python layer is published here.**
 
 
